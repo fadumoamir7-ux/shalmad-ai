@@ -1,69 +1,195 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { DirectorComposer } from "@/components/home/director-composer";
+import { HeroStage } from "@/components/home/hero-stage";
+import { PricingPlans } from "@/components/home/pricing-plans";
+import { ShowcaseGallery } from "@/components/home/showcase-gallery";
+import { MarketingShell } from "@/components/site/marketing-shell";
+import { MODEL_CHIPS } from "@/lib/marketing-content";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <MarketingShell>
+      <main>
+        <section className="hero" id="top">
+          <span className="dotfield" aria-hidden />
+          <div className="hero-inner">
+            <h1 className="hero-title">
+              <span className="hc-hook">
+                Create <span className="nw">hyper-realistic</span> UGC ads
+                <i>.</i>
+              </span>
+            </h1>
+            <DirectorComposer />
+          </div>
+          <HeroStage />
+        </section>
+
+        <section className="models">
+          <div className="models-inner">
+            <p className="models-title">
+              <Link href="/models">The leading AI models</Link>
+            </p>
+            <div className="models-row">
+              {MODEL_CHIPS.map((chip) => (
+                <span key={chip.label} className="model-chip" title={chip.label}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={chip.icon} alt="" width={18} height={18} draggable={false} />
+                  <b>{chip.label}</b>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sec hw" id="how">
+          <div className="sec-inner" style={{ textAlign: "center" }}>
+            <span className="feat-label sec-pill">How it works</span>
+            <h2 className="hw-title">
+              One photo. One idea. <span className="hw-ask">One ready video.</span>
+            </h2>
+            <ol className="hw-rail">
+              {[
+                "Drop your product photo into the chat.",
+                "Say your idea in one line.",
+                "SHALMAD Director plans the shots, camera, light and timing.",
+                "Get your video, ready to post.",
+              ].map((step, i) => (
+                <li key={step} className={i === 0 ? "is-now" : undefined}>
+                  <span className="hw-rail-n">
+                    <b>{i + 1}</b>
+                  </span>
+                  <span className="hw-rail-l">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="sec features" id="studio">
+          <div className="sec-inner">
+            <span className="feat-label sec-pill">Studio</span>
+            <h2 className="h1 balance">A full UGC team in one studio.</h2>
+
+            <div className="feat-grid">
+              <article className="feat-block">
+                <div className="feat-copy">
+                  <span className="feat-label">Text to Video</span>
+                  <h3 className="h2 balance">Describe it. Get a creator video.</h3>
+                  <Link className="feat-more" href="/text-to-video">
+                    Text to video <span aria-hidden>→</span>
+                  </Link>
+                </div>
+                <div className="feat-visual">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://hufanugc.com/media/site/home_hero/sv_d037241a80fb9cafaa62-cover-382eb117.jpg"
+                    alt=""
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+
+              <article className="feat-block is-flip">
+                <div className="feat-copy">
+                  <span className="feat-label">Image to Video</span>
+                  <h3 className="h2 balance">Bring one photo to life.</h3>
+                  <Link className="feat-more" href="/image-to-video">
+                    Image to video <span aria-hidden>→</span>
+                  </Link>
+                </div>
+                <div className="feat-visual">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://hufanugc.com/media/site/home_hero/sv_bda53f719f55ebbe3e94-cover-1fa4f0e6.jpg"
+                    alt=""
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+
+              <article className="feat-block">
+                <div className="feat-copy">
+                  <span className="feat-label">Product UGC</span>
+                  <h3 className="h2 balance">Your product, in real hands.</h3>
+                  <Link className="feat-more" href="/product-ugc">
+                    Product UGC <span aria-hidden>→</span>
+                  </Link>
+                </div>
+                <div className="feat-visual">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://hufanugc.com/media/site/home_hero/sv_f6e75a40a7736be78f57-cover-4c56de90.jpg"
+                    alt=""
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec director" id="director">
+          <div className="sec-inner" style={{ maxWidth: 720 }}>
+            <span className="feat-label">AI Director</span>
+            <h2 className="h1 balance">No prompt skills needed.</h2>
+            <p className="lead">
+              Write a rough idea. SHALMAD Director writes the full prompt, free.
+            </p>
+            <Link className="feat-more" href="/app/director">
+              Open Director <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="sec realism" id="realism">
+          <div className="sec-inner">
+            <div className="feat-block">
+              <div className="feat-copy">
+                <span className="feat-label sec-pill">Realism</span>
+                <h2 className="h1 balance">Looks filmed on a real phone.</h2>
+                <ul className="feat-chips">
+                  {[
+                    "Real skin",
+                    "Natural hands",
+                    "Readable labels",
+                    "Handheld camera",
+                    "No beauty filters",
+                  ].map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+        </div>
+              <div className="feat-visual">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://hufanugc.com/media/site/home_hero/sv_92902e7957b2a9d40e1b-cover-3690b4b7.jpg"
+                  alt=""
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+        </div>
+        </section>
+
+        <ShowcaseGallery />
+
+        <PricingPlans />
+
+        <section className="final">
+          <h2 className="final-title balance">Your next UGC ad starts here.</h2>
+          <p className="final-sub">
+            Create an account to open the studio. No payments are collected in this build.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <Link href="/signup" className="final-cta">
+            Start Creating
+          </Link>
+        </section>
       </main>
-    </div>
+    </MarketingShell>
   );
 }
